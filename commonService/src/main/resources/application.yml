@@ -1,0 +1,13 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: COMMON-SERVICE
+
+  config:
+    import: configserver:http://localhost:8085
+
+eureka:
+  instance:
+    prefer-ip-address: true

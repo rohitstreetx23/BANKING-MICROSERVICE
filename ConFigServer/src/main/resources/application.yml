@@ -1,0 +1,22 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: config-server
+
+  spring:
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/rohitstreetx23/HDFc-Microservice
+
+          clone-on-start: true
+          default-label: main
+
+eureka:
+  instance:
+    prefer-ip-address: true
+
+

@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: loan-service
+
+  profiles:
+    active: loanservice
+
+  config:
+    import: configserver:http://localhost:8085
+
+
+
+
