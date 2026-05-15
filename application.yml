@@ -1,0 +1,114 @@
+# =========================
+# COMMON CONFIG
+# =========================
+ 
+eureka:
+  instance:
+    prefer-ip-address: true
+ 
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+ 
+---
+ 
+# =========================
+# USER SERVICE
+# =========================
+ 
+spring:
+  config:
+    activate:
+      on-profile: user-service
+ 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bankdb
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+ 
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+ 
+server:
+  port: 8081
+ 
+---
+ 
+# =========================
+# ACCOUNT SERVICE
+# =========================
+ 
+spring:
+  config:
+    activate:
+      on-profile: account-service
+ 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bankdb
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+ 
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+ 
+server:
+  port: 8082
+ 
+---
+ 
+# =========================
+# LOAN SERVICE
+# =========================
+ 
+spring:
+  config:
+    activate:
+      on-profile: loan-service
+ 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bankdb
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+ 
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+ 
+server:
+  port: 8083
+ 
+---
+ 
+# =========================
+# TRANSACTION SERVICE
+# =========================
+ 
+spring:
+  config:
+    activate:
+      on-profile: transaction-service
+ 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bankdb
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+ 
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+ 
+server:
+  port: 8084
